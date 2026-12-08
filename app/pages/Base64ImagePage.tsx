@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getImageSize } from '../lib/imageutils';
 import { ImageMagick, initializeImageMagick, MagickFormat } from '@imagemagick/magick-wasm';
+import magickWasmURL from '@imagemagick/magick-wasm/magick.wasm?url';
 import { Button } from "~/components/ui/button";
 import {
   Card,
@@ -34,7 +35,7 @@ export function Base64ImagePage() {
   useEffect(() => {
     const initMagick = async () => {
       try {
-        await initializeImageMagick(new URL(import.meta.env.BASE_URL + 'assets/libs/3rd-party/imagemagick/magick.wasm', window.location.origin));
+        await initializeImageMagick(new URL(magickWasmURL, window.location.origin));
         setIsMagickInitialized(true);
       } catch (e) {
         console.error("Failed to initialize ImageMagick", e);

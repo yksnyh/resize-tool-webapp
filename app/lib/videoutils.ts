@@ -1,13 +1,10 @@
 import { FFmpeg } from "@ffmpeg/ffmpeg";
-// @ts-ignore
-import type { LogEvent } from '@ffmpeg/ffmpeg/dist/esm/types';
+import coreURL from "@ffmpeg/core?url";
+import wasmURL from "@ffmpeg/core/wasm?url";
 import { fetchFile, toBlobURL } from "@ffmpeg/util";
 
 import type { VideoExtensions } from "../commons/fileconst";
 
-// const baseURL = '/assets/libs/3rd-party/ffmpeg/0.12.9-mt';
-const baseURL = import.meta.env.BASE_URL + 'assets/libs/3rd-party/ffmpeg/0.12.10';
-// const baseURL = 'https://app.unpkg.com/@ffmpeg/core-mt@0.12.9/files/dist/esm/';
 const ffmpeg = new FFmpeg();
 
 export const getVideoSize = async (videoData: Blob): Promise<{ width: number, height: number }> => {
@@ -47,15 +44,14 @@ export const resizeVideo = async (
   if (afterHeight % 2 !== 0) afterHeight += 1;
 
   try {
-    ffmpeg.on('log', ({ message: msg }: LogEvent) => {
+    ffmpeg.on('log', ({ message: msg }) => {
       onProgress(msg);
     });
 
     if (!ffmpeg.loaded) {
       await ffmpeg.load({
-        coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-        wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
-        // workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript')
+        coreURL: await toBlobURL(coreURL, 'text/javascript'),
+        wasmURL: await toBlobURL(wasmURL, 'application/wasm'),
       });
     }
 
@@ -69,7 +65,8 @@ export const resizeVideo = async (
     const ret = await ffmpeg.exec(['-i', inputFilename, '-vf', vfOpt, outputFilename]);
     const data = await ffmpeg.readFile(outputFilename);
     await ffmpeg.deleteFile(outputFilename);
-    return new Blob([(data as Uint8Array).buffer], { type: 'video/mp4' })
+    if (typeof data === 'string') return null;
+    return new Blob([new Uint8Array(data)], { type: 'video/mp4' });
   } catch (err) {
     console.error(err);
     return null;
