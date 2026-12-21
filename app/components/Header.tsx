@@ -10,7 +10,12 @@ import {
 export const Header = () => {
   return (
     <div className="fixed flex px-6 w-screen h-14 items-center drop-shadow-2xl border-b bg-white border-gray-300 shadow-xs">
-      <h1 className="font-bold text-lg pr-4">Convert!</h1>
+      <Link
+        to="/"
+        className="mr-4 rounded-sm text-lg font-bold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        Convert!
+      </Link>
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>

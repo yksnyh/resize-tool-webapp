@@ -285,8 +285,8 @@ export function VideoPage() {
     <Card className="max-w-4xl mx-auto my-4">
       <CardHeader>
         <CardTitle>Resize Multiple Videos</CardTitle>
-        <CardDescription>
-          Select up to {MAX_FILES} video files, specify desired dimensions (width/height) and/or FPS, then click "Resize Videos".
+        <CardDescription lang="ja">
+          動画を最大{MAX_FILES}件選び、幅・高さ・FPSのうち変更したい項目を入力してください。幅と高さはどちらか一方を指定します。
         </CardDescription>
       </CardHeader>
 

@@ -181,8 +181,8 @@ export function ImageConvertPage() {
     <Card className="max-w-4xl mx-auto my-4">
       <CardHeader>
         <CardTitle>Convert Image Format</CardTitle>
-        <CardDescription>
-          Upload an image file and convert it to a different format.
+        <CardDescription lang="ja">
+          画像を選び、変換先の形式を指定して「Convert Image」を押してください。
         </CardDescription>
       </CardHeader>
 
