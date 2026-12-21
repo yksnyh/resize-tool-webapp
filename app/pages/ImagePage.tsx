@@ -269,8 +269,8 @@ export function ImagePage() {
     <Card className="max-w-4xl mx-auto my-4">
       <CardHeader>
         <CardTitle>Resize Multiple Images</CardTitle>
-        <CardDescription>
-          Select up to {MAX_FILES} image files, specify desired dimensions (width/height), then click "Resize Images".
+        <CardDescription lang="ja">
+          画像を最大{MAX_FILES}件選び、幅か高さのどちらかを入力してください。もう一方は縦横比に合わせて自動で調整します。
         </CardDescription>
       </CardHeader>
 

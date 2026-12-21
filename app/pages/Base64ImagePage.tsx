@@ -240,8 +240,8 @@ export function Base64ImagePage() {
           <ImageIcon className="h-6 w-6" />
           Base64 to Image Converter
         </CardTitle>
-        <CardDescription>
-          Paste a Base64 string (standard or URL-safe) to decode and view the image. Supports typical web images, JP2, and TIFF (converted to JPEG for display).
+        <CardDescription lang="ja">
+          Base64文字列を貼り付けて「Decode Image」を押すと、画像をプレビュー・保存できます。
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
