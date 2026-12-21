@@ -4,4 +4,5 @@
 # React Router
 /.react-router/
 /build/
+/.wrangler/
 public/assets/libs/3rd-party/

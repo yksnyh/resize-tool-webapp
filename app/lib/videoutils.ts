@@ -5,7 +5,7 @@ import { fetchFile, toBlobURL } from "@ffmpeg/util";
 
 import type { VideoExtensions } from "../commons/fileconst";
 
-const ffmpeg = new FFmpeg();
+let ffmpeg: FFmpeg | undefined;
 
 export const getVideoSize = async (videoData: Blob): Promise<{ width: number, height: number }> => {
   return new Promise((resolve) => {
@@ -44,6 +44,7 @@ export const resizeVideo = async (
   if (afterHeight % 2 !== 0) afterHeight += 1;
 
   try {
+    ffmpeg ??= new FFmpeg();
     ffmpeg.on('log', ({ message: msg }) => {
       onProgress(msg);
     });

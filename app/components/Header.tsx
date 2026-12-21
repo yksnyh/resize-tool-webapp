@@ -19,32 +19,24 @@ export const Header = () => {
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <Link to="/video">
-              <NavigationMenuLink>
-                video size
-              </NavigationMenuLink>
-            </Link>
+            <NavigationMenuLink asChild>
+              <Link to="/video">video size</Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link to="/image">
-              <NavigationMenuLink>
-                image size
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-           <NavigationMenuItem>
-            <Link to="/imageconvert">
-              <NavigationMenuLink>
-                image format
-              </NavigationMenuLink>
-            </Link>
+            <NavigationMenuLink asChild>
+              <Link to="/image">image size</Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link to="/base64image">
-              <NavigationMenuLink>
-                base64 to image
-              </NavigationMenuLink>
-            </Link>
+            <NavigationMenuLink asChild>
+              <Link to="/imageconvert">image format</Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink asChild>
+              <Link to="/base64image">base64 to image</Link>
+            </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>

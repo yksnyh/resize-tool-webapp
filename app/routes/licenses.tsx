@@ -3,6 +3,8 @@ export function meta() {
 }
 
 export default function Licenses() {
+  const ossUrl = `${import.meta.env.BASE_URL}oss/`;
+
   return (
     <article lang="ja" className="mx-auto max-w-3xl space-y-8 py-8">
       <h1 className="text-3xl font-bold">OSSライセンス</h1>
@@ -16,7 +18,7 @@ export default function Licenses() {
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <a
-              href="/oss/ffmpeg-core-0.12.10-source.zip"
+              href={`${ossUrl}ffmpeg-core-0.12.10-source.zip`}
               download
               className="underline underline-offset-4"
             >
@@ -24,7 +26,7 @@ export default function Licenses() {
             </a>
           </li>
           <li>
-            <a href="/oss/GPL-2.0.txt" className="underline underline-offset-4">
+            <a href={`${ossUrl}GPL-2.0.txt`} className="underline underline-offset-4">
               GPL v2 ライセンス全文
             </a>
           </li>
@@ -44,7 +46,7 @@ export default function Licenses() {
         <p className="leading-relaxed">
           React、ImageMagick WASM などのライセンス、著作権表示、NOTICE をまとめています。
         </p>
-        <a href="/oss/third-party-notices.txt" className="underline underline-offset-4">
+        <a href={`${ossUrl}third-party-notices.txt`} className="underline underline-offset-4">
           サードパーティのライセンスと著作権表示（テキスト）
         </a>
       </section>

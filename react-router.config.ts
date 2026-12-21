@@ -1,8 +1,10 @@
 import type { Config } from "@react-router/dev/config";
 
+const pagesBuild = process.env.CONVERT_MULTIMEDIA_PAGES === "1";
+export const pagesBase = "/tools/convert-multimedia/";
+
 export default {
-  // Config options...
-  // Server-side render by default, to enable SPA mode set this to `false`
   ssr: false,
-  basename: "/",
+  basename: pagesBuild ? pagesBase : "/",
+  ...(pagesBuild && { buildDirectory: "build/pages-build", prerender: true }),
 } satisfies Config;
