@@ -1,5 +1,6 @@
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
@@ -45,11 +46,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <div>
+    <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className="pt-16 p-4 container mx-auto">
+      <main className="pt-16 p-4 container mx-auto flex-1">
         <Outlet />
       </main>
+      <footer className="border-t">
+        <div className="container mx-auto px-4 py-4 text-sm">
+          <Link to="/licenses" lang="ja" className="underline underline-offset-4">
+            OSSライセンス
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
